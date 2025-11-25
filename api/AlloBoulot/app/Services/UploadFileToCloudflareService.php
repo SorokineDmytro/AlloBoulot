@@ -16,7 +16,7 @@ class UploadFileToCloudflareService
             if (is_null($file)) {
                 return NULL;
             }
-            
+    
 
             if(!empty(env('AWS_ACCESS_KEY_ID'))){
                 $url = $this->uploadToCloudflare($file);
@@ -36,7 +36,8 @@ class UploadFileToCloudflareService
 
     public function uploadToLaravelFile($file){
 
-
+        $path = $file->store("uploads", "public");
+        return asset("storage/" . $path);
     }
 
     public function uploadToCloudflare($file){
@@ -76,3 +77,5 @@ class UploadFileToCloudflareService
         }
     }
 }
+
+

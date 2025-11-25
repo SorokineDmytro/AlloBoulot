@@ -28,7 +28,7 @@ const CompanyModifyOfferPage = () => {
 
   const updateOfferMutation = useMutation({
     mutationFn: UpdateofferRequest,
-    onSuccess(data) {
+    onSuccess() {
 
       toast("Modification de l'offre reussie", {
         position: "top-center",

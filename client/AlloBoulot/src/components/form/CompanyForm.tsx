@@ -1,8 +1,8 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  companyCreateSchema,
-  type CompanyCreateInput,
+  companyUpdateSchema,
+  type CompanyUpdateInput,
 } from "@/schemas/companyCreateSchema";
 import {
   Form,
@@ -18,7 +18,7 @@ import { Link } from "react-router";
 import { updateCompanyRequest } from "@/request/companyRequest";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ToastContainer, toast } from "react-toastify";
-import { useNavigate } from "react-router";
+
 
 type Props = {
   id: number;
@@ -46,14 +46,13 @@ type Props = {
 export default function CompanyForm({
   id,
   title,
-  onSubmit,
   initialValues,
   submitLabel = "Enregistrer",
   cancelTo = "/",
   isLoading,
 }: Props) {
-  const form = useForm<CompanyCreateInput>({
-    resolver: zodResolver(companyCreateSchema),
+  const form = useForm<CompanyUpdateInput>({
+    resolver: zodResolver(companyUpdateSchema),
     defaultValues: {
       name: initialValues?.name ?? "",
       address: initialValues?.address ?? "",
@@ -65,7 +64,7 @@ export default function CompanyForm({
   const queryClient = useQueryClient()
   const modifyCompanyMutation = useMutation({
     mutationFn: updateCompanyRequest,
-    onSuccess(data) {
+    onSuccess() {
       toast("Compagnie modifiée", {
         position: "top-center",
         type: "success",
@@ -77,9 +76,10 @@ export default function CompanyForm({
         progress: undefined,
         theme: "dark",
       });
-      
+
       queryClient.invalidateQueries({ queryKey: ["companies"] })
-      
+      queryClient.invalidateQueries({ queryKey: ["company"] })
+
     },
     onError(error) {
       console.log(error);
@@ -99,15 +99,17 @@ export default function CompanyForm({
     },
   });
 
-  const handleSubmit = (v: CompanyCreateInput) => {
+
+
+  const handleSubmit = (v: CompanyUpdateInput) => {
 
     const body = {
-      "name":v.name,
-      "address":v.address,
-      "text":v.text,
+      "name": v.name,
+      "address": v.address,
+      "text": v.text,
       "id": id,
     }
-  
+
     modifyCompanyMutation.mutate(body);
   };
 
@@ -181,7 +183,6 @@ export default function CompanyForm({
               </FormItem>
             )}
           />
-
           {/* <FormField
             control={form.control}
             name="logo"
@@ -224,7 +225,7 @@ export default function CompanyForm({
                 </FormControl>
               </FormItem>
             )}
-          /> */}
+          />  */}
 
           <div className="flex flex-col md:flex-row-reverse  justify-evenly gap-5">
             <Button

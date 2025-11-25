@@ -34,4 +34,12 @@ export const companyCreateSchema = z.object({
   logo: imageFileOptional, // FileList | null
 });
 
+export const companyUpdateSchema = z.object({
+  name: z.string().trim().min(1, "Nom trop court").max(50, "Nom trop long"),
+  // keep optional strings (no transform to null) to avoid resolver type mismatches
+  address: z.string().trim().max(255, "Adresse trop longue").optional(),
+  text: z.string().trim().max(5000, "Texte trop long").optional(),
+});
+
 export type CompanyCreateInput = z.infer<typeof companyCreateSchema>;
+export type CompanyUpdateInput = z.infer<typeof companyUpdateSchema>;

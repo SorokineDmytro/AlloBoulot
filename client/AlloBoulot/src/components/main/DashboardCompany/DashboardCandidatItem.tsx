@@ -15,7 +15,7 @@ import {
 } from "@tanstack/react-query";
 import { UpdateStatusRequest } from "@/request/jobapplicationRequest"
 
-export type CandidatStatus = "pending" | "interview" | "accepted" | "rejected";
+export type CandidatStatus = "pending" | "interview" | "accepted" | "rejected" | "test";
 
 export type CandidatCard = {
   id: number;

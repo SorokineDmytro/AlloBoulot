@@ -12,7 +12,7 @@ const CompanyModifyPage = () => {
 
   const navigate = useNavigate();
 
-  const handleUpdate = async (fd: FormData) => {
+  const handleUpdate = async () => {
     
     
     navigate(`/company/${id}`, {

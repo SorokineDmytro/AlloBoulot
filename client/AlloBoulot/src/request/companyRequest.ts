@@ -79,6 +79,8 @@ export const getAllMyCompanies = async () => {
 
 export const createCompanyRequest = async (formData: FormData) => {
   try {
+    console.log();
+    
     const response = await customaxios.post("companies", formData);
 
 
@@ -103,7 +105,6 @@ export const updateCompanyRequest = async (body) => {
     
     const response = await customaxios.put(`companies/update/${id}`, body);
 
-    console.log("Response:", response);
     
     if (response.status >= 200 && response.status < 300) {
       return response.data;

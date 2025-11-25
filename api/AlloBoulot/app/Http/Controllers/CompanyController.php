@@ -158,7 +158,7 @@ class CompanyController extends Controller
      *     )
      * )
      */
-    public function store(Request $request, $id)
+    public function store(Request $request)
     {
         $data = $request->validate([
             'name' => 'required|string|max:50',

@@ -62,6 +62,12 @@ const CompanyCreateForm: React.FC<Props> = ({ onClose, onCreated }) => {
         onClose?.();
       },
     });
+
+    
+    
+
+    console.log(data);
+    
   };
 
   return (

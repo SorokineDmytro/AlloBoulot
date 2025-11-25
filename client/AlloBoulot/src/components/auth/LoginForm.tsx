@@ -31,7 +31,7 @@ export default function LoginForm() {
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
     mode: "onChange",
-    defaultValues: { email: "admin@gmail.com", password: "testtest" },
+    defaultValues: { email: "simon@gmail.com", password: "testtest" },
   });
 
 

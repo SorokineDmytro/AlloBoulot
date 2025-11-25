@@ -8,6 +8,15 @@ AlloBoulot is a full-stack job search and recruitment platform built with Larave
 
 AlloBoulot connects job seekers with employers through a modern, user-friendly platform. Companies can post job offers, manage applications, and find the perfect candidates, while job seekers can easily search for opportunities and manage their applications.
 
+## Screens
+![AlloBoulot screen1](client/AlloBoulot/public/screen1.png)
+![AlloBoulot screen2](client/AlloBoulot/public/screen2.png)
+![AlloBoulot screen3](client/AlloBoulot/public/screen3.png)
+![AlloBoulot screen4](client/AlloBoulot/public/screen4.png)
+![AlloBoulot screen5](client/AlloBoulot/public/screen5.png)
+![AlloBoulot screen6](client/AlloBoulot/public/screen6.png)
+![AlloBoulot screen7](client/AlloBoulot/public/screen7.png)
+
 ## Features
 
 ### For Job Seekers
@@ -162,6 +171,7 @@ For detailed deployment instructions, see our [Deployment Guide](docs/deployment
 ## Authors
 
 - Development Team @ Epitech MSc Pro 2028 :
+
   Soleil Ouisol :
     - https://soleil-ouisol.fr/
     - https://github.com/Soleil-Clems
@@ -176,4 +186,3 @@ For detailed deployment instructions, see our [Deployment Guide](docs/deployment
     - https://dmytrosorokine.infinityfreeapp.com/
     - https://github.com/SorokineDmytro
     - https://www.linkedin.com/in/dmytro-sorokine-040536303/
-```
